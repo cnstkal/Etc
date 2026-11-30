@@ -1,56 +1,32 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ETC. — Character Sheet</title>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>캐릭터 시트 만들기</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
-*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#252720;font-family:Manrope,'Noto Sans KR',sans-serif}.top{height:62px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #deded7;background:#faf9f6}.brand{font-weight:800;letter-spacing:.16em;font-size:15px}.brand span{color:#8b9d63}.btn{border:1px solid #d3d4cb;background:#fff;color:#292b24;border-radius:5px;padding:10px 15px;font-size:12px;font-weight:700;cursor:pointer}.btn.primary{background:#292c25;color:#fff;border-color:#292c25}.layout{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 62px)}aside{padding:28px 24px;border-right:1px solid #deded7;background:#faf9f6}.eyebrow{font:10px 'DM Mono';letter-spacing:.13em;color:#8a8d80}.heading{font-size:21px;margin:7px 0 25px;letter-spacing:-.04em}.field{display:grid;gap:7px;margin:0 0 18px}.field label{font-size:11px;font-weight:700;color:#777a6e}.field input,.field textarea{width:100%;border:1px solid #deded7;background:#fff;border-radius:5px;padding:11px;font:13px inherit;color:#252720;outline:none}.field input:focus,.field textarea:focus{border-color:#8b9d63}.field textarea{min-height:120px;resize:vertical;line-height:1.65}.upload{display:block;border:1px dashed #b9bcae;background:#f4f4ee;border-radius:5px;padding:16px;text-align:center;font-size:12px;color:#69744f;cursor:pointer}.upload input{display:none}.filename{font-size:10px;color:#888;margin-top:8px;word-break:break-all}.note{font-size:10px;color:#999;line-height:1.6;margin-top:18px}.work{padding:35px clamp(18px,5vw,70px);min-width:0}.workhead{display:flex;align-items:end;justify-content:space-between;margin:0 auto 18px;max-width:980px}.workhead h2{font-size:19px;margin:5px 0 0}.workhead p{font:10px 'DM Mono';color:#999}.paperwrap{max-width:980px;margin:auto;padding:18px;background:#e5e4de;border-radius:6px;overflow:auto}.paper{width:100%;aspect-ratio:1.414/1;background:#fff;padding:5%;display:grid;grid-template-columns:1.05fr .95fr;gap:5%;position:relative;overflow:hidden;box-shadow:0 8px 28px #0000000c}.paper:before{content:"";position:absolute;inset:2.5%;border:1px solid #e7e7e1;pointer-events:none}.imagebox{position:relative;background:#f5f5f1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden}.imagebox img{width:100%;height:100%;object-fit:contain}.empty{font-size:11px;color:#aaa;text-align:center;line-height:1.8}.info{display:flex;flex-direction:column;min-width:0;padding:5% 0}.number{font:10px 'DM Mono';color:#9a9d91;letter-spacing:.13em}.name{font-size:clamp(24px,4vw,48px);font-weight:800;letter-spacing:-.06em;line-height:1.1;margin:15px 0 8px;overflow-wrap:anywhere}.tagline{font-size:clamp(9px,1vw,13px);color:#777b70;line-height:1.6;padding-bottom:22px;border-bottom:1px solid #e4e4dd}.profiletitle{font:10px 'DM Mono';letter-spacing:.12em;color:#999d90;margin:25px 0 10px}.profile{font-size:clamp(9px,.95vw,12px);line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:#45483f}.bottom{margin-top:auto;padding-top:16px;border-top:1px solid #e4e4dd;display:flex;justify-content:space-between;font:9px 'DM Mono';color:#a0a296;letter-spacing:.08em}
-@media(max-width:760px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #deded7}.work{padding:24px 12px}.paperwrap{padding:8px}.paper{min-width:540px}.top{padding:0 15px}}
-</style>
-</head>
-<body>
-<header class="top"><div class="brand">ETC<span>.</span></div><button class="btn primary" id="export">PNG 저장</button></header>
-<div class="layout">
-<aside>
-<div class="eyebrow">CHARACTER SHEET</div>
-<h1 class="heading">캐릭터 시트 만들기</h1>
-<div class="field"><label for="name">이름</label><input id="name" value="CHARACTER NAME" placeholder="캐릭터 이름"></div>
-<div class="field"><label for="tagline">한 줄 소개</label><input id="tagline" value="A little note about this character" placeholder="캐릭터를 짧게 소개해 줘"></div>
-<div class="field"><label for="profile">프로필</label><textarea id="profile" placeholder="나이, 키, 성격, 특징 등 자유롭게 적어 줘">나이 : 24세
+*{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#333;font-family:Arial,'Noto Sans KR',sans-serif}.top{height:58px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e8e8e4}.brand{font-size:15px;font-weight:700}.btn{border:0;border-radius:5px;padding:10px 16px;background:#333;color:#fff;font-size:12px;cursor:pointer}.layout{display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 58px)}aside{background:#fff;padding:25px 22px;border-right:1px solid #e8e8e4}.heading{font-size:19px;margin:0 0 24px}.field{display:grid;gap:7px;margin-bottom:17px}.field label{font-size:12px;color:#666}.field input,.field textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:5px;font:13px Arial,'Noto Sans KR',sans-serif;outline:none}.field textarea{height:125px;resize:vertical;line-height:1.6}.field input:focus,.field textarea:focus{border-color:#999}.upload{display:block;text-align:center;padding:13px;border:1px dashed #bbb;border-radius:5px;background:#fafafa;font-size:12px;cursor:pointer}.upload input{display:none}.filename{font-size:11px;color:#999;margin-top:7px;overflow-wrap:anywhere}.hint{font-size:11px;color:#999;line-height:1.6;margin-top:20px}.work{padding:30px clamp(12px,4vw,55px)}.workhead{max-width:950px;margin:0 auto 14px;font-size:13px;font-weight:600}.paperwrap{max-width:950px;margin:auto;padding:12px;background:#ecece8;overflow:auto}.paper{width:100%;aspect-ratio:1.414/1;background:#fff;padding:5%;display:grid;grid-template-columns:1.1fr .9fr;gap:5%;overflow:hidden}.picture{background:#fafaf8;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden}.picture img{width:100%;height:100%;object-fit:contain}.placeholder{color:#bbb;font-size:12px}.info{padding:8% 0;min-width:0;display:flex;flex-direction:column}.name{font-size:clamp(24px,4vw,46px);font-weight:700;line-height:1.15;overflow-wrap:anywhere;margin-bottom:12px}.intro{font-size:clamp(10px,1vw,13px);color:#777;line-height:1.6;margin-bottom:28px}.profile{font-size:clamp(10px,1vw,13px);line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;color:#444}.divider{height:1px;background:#eee;margin-bottom:17px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #e8e8e4}.work{padding:20px 8px}.paperwrap{padding:6px}.paper{min-width:520px}}
+</style></head><body>
+<header class="top"><div class="brand">캐릭터 시트</div><button class="btn" id="export">PNG 저장</button></header>
+<div class="layout"><aside>
+<h1 class="heading">내용 입력</h1>
+<div class="field"><label for="name">캐릭터 이름</label><input id="name" value="캐릭터 이름" placeholder="이름"></div>
+<div class="field"><label for="intro">짧은 소개 (선택)</label><input id="intro" placeholder="캐릭터를 한 줄로 소개해 줘"></div>
+<div class="field"><label for="profile">프로필 / 특징</label><textarea id="profile" placeholder="나이, 키, 성격, 좋아하는 것 등">나이 : 24세
 키 : 168cm
-성격 : 차분하고 다정함
-특징 : 왼쪽 눈 아래 작은 점</textarea></div>
-<div class="field"><label>캐릭터 이미지</label><label class="upload">이미지 선택<input id="image" type="file" accept="image/*"></label><div class="filename" id="filename">선택된 이미지 없음</div></div>
-<div class="note">이미지와 텍스트를 입력하면 오른쪽 시트에 바로 반영돼. PNG는 6000 × 4242px 고화질로 저장돼.</div>
-</aside>
-<main class="work">
-<div class="workhead"><div><div class="eyebrow">LIVE PREVIEW</div><h2>Character Sheet</h2></div><p>A4 LANDSCAPE</p></div>
-<div class="paperwrap"><div class="paper" id="paper">
-<div class="imagebox" id="imagebox"><span class="empty">CHARACTER IMAGE<br>이미지를 추가해 줘</span></div>
-<div class="info"><div class="number">CHARACTER PROFILE　/　001</div><div class="name" id="vName">CHARACTER NAME</div><div class="tagline" id="vTag">A little note about this character</div><div class="profiletitle">PROFILE & NOTES</div><div class="profile" id="vProfile"></div><div class="bottom"><span>ETC. CHARACTER ARCHIVE</span><span>001</span></div></div>
-</div></div>
-</main>
-</div>
+성격 : 차분하고 다정함</textarea></div>
+<div class="field"><label>SD 캐릭터 그림</label><label class="upload">그림 선택<input id="image" type="file" accept="image/*"></label><div class="filename" id="filename">선택된 그림 없음</div></div>
+<div class="hint">그림과 글을 넣고 PNG 저장을 누르면 돼. 저장 이미지는 6000 × 4242px야.</div>
+</aside><main class="work"><div class="workhead">미리보기</div><div class="paperwrap"><div class="paper">
+<div class="picture" id="picture"><span class="placeholder">SD 그림을 추가해 줘</span></div>
+<div class="info"><div class="name" id="vName">캐릭터 이름</div><div class="intro" id="vIntro"></div><div class="divider"></div><div class="profile" id="vProfile"></div></div>
+</div></div></main></div>
 <script>
 const $=id=>document.getElementById(id);let imageData=null;
-function preview(){$('vName').textContent=$('name').value||'UNTITLED';$('vTag').textContent=$('tagline').value;$('vProfile').textContent=$('profile').value}
-['name','tagline','profile'].forEach(id=>$(id).addEventListener('input',preview));
-$('image').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{imageData=reader.result;$('imagebox').innerHTML='<img src="'+imageData+'" alt="캐릭터 이미지">';$('filename').textContent=file.name};reader.readAsDataURL(file)});
-$('export').onclick=async()=>{const W=6000,H=4242,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const c=canvas.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';await document.fonts.ready;c.fillStyle='#fff';c.fillRect(0,0,W,H);c.scale(W/1100,H/778);
-c.strokeStyle='#e7e7e1';c.lineWidth=1;c.strokeRect(19,19,1062,740);
-const x=48,y=48,iw=485,ih=682;c.fillStyle='#f5f5f1';c.fillRect(x,y,iw,ih);
-if(imageData){const img=new Image();img.src=imageData;await new Promise(resolve=>{img.onload=resolve;img.onerror=resolve});if(img.naturalWidth){const ratio=Math.min((iw-24)/(img.naturalWidth),(ih-24)/(img.naturalHeight)),w=img.naturalWidth*ratio,h=img.naturalHeight*ratio;c.drawImage(img,x+(iw-w)/2,y+(ih-h)/2,w,h)}}else{c.fillStyle='#aaa';c.font='14px sans-serif';c.textAlign='center';c.fillText('CHARACTER IMAGE',x+iw/2,y+ih/2);c.textAlign='left'}
-const tx=570,tw=480;c.fillStyle='#999d91';c.font='10px monospace';c.fillText('CHARACTER PROFILE  /  001',tx,85);
-c.fillStyle='#252720';c.font='800 46px Manrope, sans-serif';let nm=$('name').value||'UNTITLED';c.fillText(nm.slice(0,24),tx,155);
-c.fillStyle='#777b70';c.font='13px sans-serif';c.fillText($('tagline').value.slice(0,62),tx,190);
-c.strokeStyle='#e4e4dd';c.beginPath();c.moveTo(tx,218);c.lineTo(tx+tw,218);c.stroke();
-c.fillStyle='#999d90';c.font='10px monospace';c.fillText('PROFILE & NOTES',tx,265);
-c.fillStyle='#45483f';c.font='15px sans-serif';const lines=$('profile').value.split('\n');let yy=300;for(const line of lines){let remaining=line;while(remaining.length>38){c.fillText(remaining.slice(0,38),tx,yy);remaining=remaining.slice(38);yy+=28}c.fillText(remaining,tx,yy);yy+=28}
-c.strokeStyle='#e4e4dd';c.beginPath();c.moveTo(tx,710);c.lineTo(tx+tw,710);c.stroke();c.fillStyle='#a0a296';c.font='10px monospace';c.fillText('ETC. CHARACTER ARCHIVE',tx,735);c.textAlign='right';c.fillText('001',tx+tw,735);c.textAlign='left';
-const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob){alert('저장에 실패했어. 다시 시도해 줘.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(($('name').value||'character').replace(/[^a-z0-9가-힣_-]+/gi,'_'))+'_character_sheet.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)};
+function preview(){$('vName').textContent=$('name').value||'이름 없음';$('vIntro').textContent=$('intro').value;$('vProfile').textContent=$('profile').value}
+['name','intro','profile'].forEach(id=>$(id).addEventListener('input',preview));
+$('image').addEventListener('change',e=>{const f=e.target.files[0];if(!f||!f.type.startsWith('image/'))return;const rd=new FileReader();rd.onload=()=>{imageData=rd.result;$('picture').innerHTML='<img src="'+imageData+'" alt="SD 캐릭터">';$('filename').textContent=f.name};rd.readAsDataURL(f)});
+$('export').onclick=async()=>{const W=6000,H=4242,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';await document.fonts.ready;c.fillStyle='#fff';c.fillRect(0,0,W,H);c.scale(W/1100,H/778);
+const px=48,py=48,pw=535,ph=682;c.fillStyle='#fafaf8';c.fillRect(px,py,pw,ph);
+if(imageData){const im=new Image();im.src=imageData;await new Promise(ok=>{im.onload=ok;im.onerror=ok});if(im.naturalWidth){const ratio=Math.min((pw-20)/im.naturalWidth,(ph-20)/im.naturalHeight),w=im.naturalWidth*ratio,h=im.naturalHeight*ratio;c.drawImage(im,px+(pw-w)/2,py+(ph-h)/2,w,h)}}
+const tx=625,tw=425;c.fillStyle='#333';c.font='700 44px Arial, sans-serif';const nm=$('name').value||'이름 없음';c.fillText(nm.slice(0,20),tx,125);c.fillStyle='#777';c.font='14px Arial, sans-serif';c.fillText($('intro').value.slice(0,55),tx,165);c.fillStyle='#eee';c.fillRect(tx,195,tw,1);c.fillStyle='#444';c.font='16px Arial, sans-serif';let y=235;for(const line of $('profile').value.split('\n')){let rest=line;while(rest.length>30){c.fillText(rest.slice(0,30),tx,y);rest=rest.slice(30);y+=30}c.fillText(rest,tx,y);y+=30}
+const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));if(!blob){alert('저장에 실패했어. 다시 시도해 줘.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(nm.replace(/[^a-z0-9가-힣_-]+/gi,'_')||'character')+'_sheet.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)};
 preview();
-</script>
-</body>
-</html>
+</script></body></html>
