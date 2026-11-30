@@ -35,4 +35,12 @@ $('front').onclick=()=>{const i=items.findIndex(x=>x.id===selected);if(i<0)retur
 $('clear').onclick=()=>{if(!items.length||confirm('배치한 사진과 텍스트를 모두 지울까?')){items=[];selected=null;render();inspector()}};
 $('save').onclick=async()=>{const W=6000,H=Math.round(W*778/1100),cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,W,H);await document.fonts.ready;for(const it of items){const x=it.x*W,y=it.y*H,w=it.w*W,h=it.h*H;if(it.type==='image'){const im=new Image();im.src=it.src;await new Promise(ok=>{im.onload=ok;im.onerror=ok});if(!im.naturalWidth)continue;const ratio=Math.min(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*ratio,ih=im.naturalHeight*ratio;c.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih)}else{c.fillStyle=it.color;c.font='500 '+(it.fontSize*W/stage.clientWidth)+'px Pretendard, sans-serif';c.textBaseline='top';const fontSize=it.fontSize*W/stage.clientWidth,lineHeight=fontSize*1.25;c.letterSpacing='-0.02em';const maxChars=Math.max(1,Math.floor(w/(fontSize*.52)));let yy=y;for(const raw of it.text.split('\n')){let line='';for(const ch of raw){if(line.length>=maxChars){c.fillText(line,x,yy);yy+=lineHeight;line=''}line+=ch}c.fillText(line,x,yy);yy+=lineHeight}}}const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));if(!blob){alert('PNG 저장에 실패했어.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='character-sheet.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)};
 render();inspector();
+// iOS Safari: prevent double-tap and pinch zoom so the editor stays at a stable scale.
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
+document.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+let lastTouchEnd=0;
+document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouchEnd<=350)e.preventDefault();lastTouchEnd=now},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 </script></body></html>
