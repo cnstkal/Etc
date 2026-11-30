@@ -37,7 +37,7 @@
 </div>
 </aside>
 <main class="work">
-<div class="workhead"><div><div class="eyebrow">LIVE CANVAS / PREVIEW</div><h2>Character Reference Sheet</h2></div><p>2400 × 1697 px · LANDSCAPE</p></div>
+<div class="workhead"><div><div class="eyebrow">LIVE CANVAS / PREVIEW</div><h2>Character Reference Sheet</h2></div><p>6000 × 4242 px · ULTRA HD PNG</p></div>
 <div class="previewbar"><span>ARTBOARD — A4 LANDSCAPE</span><span id="count">0 / 6 IMAGES</span></div>
 <div class="paperwrap"><div class="paper" id="paper">
 <div class="phead"><div><div class="pname" id="vName">CHARACTER NAME</div><div class="ptag" id="vTag">A LITTLE NOTE ABOUT THIS CHARACTER</div></div><div class="pmeta" id="vMeta">AGE  24<br>HEIGHT  168 cm<br>REF. NO. 001</div></div>
@@ -71,13 +71,13 @@ document.querySelectorAll('.template').forEach(b=>b.onclick=()=>{document.queryS
 $('multiUpload').onchange=e=>{let files=[...e.target.files],start=state.images.findIndex(x=>!x);if(start<0)start=0;files.slice(0,6-start).forEach((f,j)=>loadImage(start+j,f));e.target.value=''};
 $('reset').onclick=()=>{if(!confirm('작성한 내용을 모두 초기화할까?'))return;state.images=Array(6).fill(null);state.colors=['#d5b69b','#342d2a','#71839a','#b2c77a','#e7d8bd'];$('name').value='CHARACTER NAME';$('tagline').value='A LITTLE NOTE ABOUT THIS CHARACTER';$('age').value='24';$('height').value='168 cm';$('bio').value='성격 : 차분하고 다정함\n좋아하는 것 : 오래된 책, 커피\n특징 : 왼쪽 눈 아래 작은 점';$('footerText').value='CHARACTER ARCHIVE  /  PERSONAL REFERENCE';renderSlots();renderSwatches();renderPreview()};
 function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.stroke()}
-$('export').onclick=async()=>{const W=2400,H=1697,scale=W/1100,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const c=canvas.getContext('2d');const paper=$('paperColor').value;c.fillStyle=paper;c.fillRect(0,0,W,H);c.scale(W/1100,H/777);
+$('export').onclick=async()=>{const W=6000,H=4242,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const c=canvas.getContext('2d',{alpha:false});c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';await document.fonts.ready;const paper=$('paperColor').value;c.fillStyle=paper;c.fillRect(0,0,W,H);c.scale(W/1100,H/777);
 const ink='#262820',muted='#73776c',line='#b7b8ae';c.strokeStyle=line;c.lineWidth=1;c.strokeRect(19,19,1062,739);
 c.fillStyle=ink;c.font='800 42px Manrope, sans-serif';c.fillText($('name').value||'UNTITLED',42,85);c.fillStyle=muted;c.font='10px monospace';c.fillText($('tagline').value,44,109);c.textAlign='right';c.fillText('AGE  '+$('age').value+'     HEIGHT  '+$('height').value+'     REF. NO. 001',1056,80);c.textAlign='left';c.beginPath();c.moveTo(42,128);c.lineTo(1058,128);c.stroke();
 const panels=[{x:42,y:148,w:294,h:350,i:0,label:labels[state.template][0]},{x:348,y:148,w:294,h:350,i:1,label:labels[state.template][1]},{x:42,y:510,w:600,h:150,i:-1,label:'03 / PROFILE & NOTES'},{x:654,y:148,w:404,h:220,i:2,label:labels[state.template][2]},{x:654,y:380,w:404,h:154,i:4,label:labels[state.template][3]},{x:654,y:546,w:404,h:114,i:-2,label:'06 / COLOR PALETTE'}];
 for(const p of panels){c.strokeStyle=line;c.strokeRect(p.x,p.y,p.w,p.h);c.fillStyle=muted;c.font='10px monospace';c.fillText(p.label,p.x+10,p.y+17);
 if(p.i>=0&&state.images[p.i]){const img=new Image();img.src=state.images[p.i];await new Promise(res=>{img.onload=res;img.onerror=res});if(img.complete&&img.naturalWidth){const pad=24,aw=p.w-pad*2,ah=p.h-pad-8,ratio=Math.min(aw/img.width,ah/img.height),iw=img.width*ratio,ih=img.height*ratio;c.drawImage(img,p.x+(p.w-iw)/2,p.y+24+(ah-ih)/2,iw,ih)}}else if(p.i===-1){c.fillStyle=ink;c.font='14px sans-serif';const lines=$('bio').value.split('\n');lines.forEach((t,j)=>c.fillText(t.slice(0,75),p.x+12,p.y+47+j*24))}else if(p.i===-2){state.colors.forEach((col,j)=>{c.fillStyle=col;c.beginPath();c.arc(p.x+28+j*66,p.y+65,15,0,Math.PI*2);c.fill();c.fillStyle=muted;c.font='8px monospace';c.fillText(col.toUpperCase(),p.x+8+j*66,p.y+94)})}}
 c.beginPath();c.moveTo(42,690);c.lineTo(1058,690);c.stroke();c.fillStyle=muted;c.font='10px monospace';c.fillText($('footerText').value,42,714);c.textAlign='right';c.fillText('ETC. STUDIO  /  001',1058,714);c.textAlign='left';
-const a=document.createElement('a');a.download=(($('name').value||'character').replace(/[^a-z0-9가-힣_-]+/gi,'_'))+'_character_sheet.png';a.href=canvas.toDataURL('image/png');a.click()};
+const a=document.createElement('a');a.download=(($('name').value||'character').replace(/[^a-z0-9가-힣_-]+/gi,'_'))+'_character_sheet_6K.png';const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob){alert('이미지 저장에 실패했어. 브라우저 메모리를 확보한 뒤 다시 시도해 줘.');return}const url=URL.createObjectURL(blob);a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)};
 renderSlots();renderSwatches();renderPreview();
 </script></body></html>
